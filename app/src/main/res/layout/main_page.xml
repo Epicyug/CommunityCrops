@@ -4,116 +4,150 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#a7d3a6"
+    android:background="@color/farm_green_light"
     tools:context=".MainPage">
-
-
-    <TableRow
-        android:id="@+id/tableRow2"
-        android:layout_width="417dp"
-        android:layout_height="80dp"
-
-        android:background="#e1eaf9"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="1.0">
-
-        <ImageView
-            android:id="@+id/id_settings"
-            android:layout_width="48dp"
-            android:layout_height="46dp"
-            android:layout_marginLeft="20dp"
-            android:layout_marginTop="20dp"
-            app:srcCompat="@drawable/settings_icon" />
-
-        <ImageView
-            android:id="@+id/id_cart"
-            android:layout_width="75dp"
-            android:layout_height="75dp"
-            android:layout_marginLeft="10dp"
-            android:layout_marginTop="5dp"
-            app:srcCompat="@drawable/shopping_bag" />
-
-        <ImageView
-            android:id="@+id/id_home"
-            android:layout_width="64dp"
-            android:layout_height="55dp"
-            android:layout_marginLeft="10dp"
-            android:layout_marginTop="13dp"
-            app:srcCompat="@drawable/home" />
-
-        <ImageView
-            android:id="@+id/id_search"
-            android:layout_width="69dp"
-            android:layout_height="64dp"
-            android:layout_marginLeft="15dp"
-            android:layout_marginTop="10dp"
-            app:srcCompat="@drawable/search" />
-
-        <ImageView
-            android:id="@+id/id_account"
-            android:layout_width="75dp"
-            android:layout_height="75dp"
-            android:layout_marginLeft="5dp"
-            android:layout_marginTop="5dp"
-            app:srcCompat="@drawable/account" />
-
-    </TableRow>
 
     <TextView
         android:id="@+id/textView4"
-        android:layout_width="293dp"
-        android:layout_height="59dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
         android:gravity="center"
+        android:fontFamily="sans-serif-medium"
         android:text="Farms Near You"
-        android:textColor="@color/black"
-        android:textSize="30dp"
-
-        app:layout_constraintBottom_toTopOf="@+id/tableRow2"
+        android:textColor="@color/text_primary"
+        android:textSize="26sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.027" />
-
-    <TextView
-        android:id="@+id/textView5"
-        android:layout_width="331dp"
-        android:layout_height="52dp"
-        android:gravity="center_vertical"
-        android:text="🔥Produce being sold:"
-        android:textColor="@color/black"
-        android:textSize="25dp"
-
-        app:layout_constraintBottom_toTopOf="@+id/tableRow2"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.624" />
-
-    <ListView
-        android:id="@+id/id_main_list"
-        android:layout_width="410dp"
-        android:layout_height="191dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView5"
-        app:layout_constraintVertical_bias="0.149" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/imageView"
-        android:layout_width="575dp"
-        android:layout_height="295dp"
-        app:layout_constraintBottom_toTopOf="@+id/textView5"
+        android:layout_width="0dp"
+        android:layout_height="220dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/rounded_card_bg"
+        android:clipToOutline="true"
+        android:contentDescription="@string/map_content_description"
+        android:elevation="4dp"
+        android:scaleType="centerCrop"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView4"
         app:srcCompat="@drawable/map" />
 
+    <TextView
+        android:id="@+id/textView5"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="🔥 Produce being sold"
+        android:textColor="@color/text_primary"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageView" />
+
+    <ListView
+        android:id="@+id/id_main_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="12dp"
+        android:clipToPadding="false"
+        android:divider="@null"
+        android:dividerHeight="8dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/bottomNavBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView5" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bottomNavBar"
+        android:layout_width="0dp"
+        android:layout_height="72dp"
+        android:background="@color/surface_card"
+        android:elevation="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:id="@+id/id_settings"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/nav_icon_ripple"
+            android:contentDescription="@string/nav_settings_content_description"
+            android:padding="6dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/id_cart"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/settings_icon"
+            app:tint="@color/farm_green_dark" />
+
+        <ImageView
+            android:id="@+id/id_cart"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/nav_icon_ripple"
+            android:contentDescription="@string/nav_cart_content_description"
+            android:padding="6dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/id_home"
+            app:layout_constraintStart_toEndOf="@id/id_settings"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/shopping_bag"
+            app:tint="@color/farm_green_dark" />
+
+        <ImageView
+            android:id="@+id/id_home"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/nav_icon_ripple"
+            android:contentDescription="@string/nav_home_content_description"
+            android:padding="6dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/id_search"
+            app:layout_constraintStart_toEndOf="@id/id_cart"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/home"
+            app:tint="@color/farm_green" />
+
+        <ImageView
+            android:id="@+id/id_search"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/nav_icon_ripple"
+            android:contentDescription="@string/nav_search_content_description"
+            android:padding="6dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/id_account"
+            app:layout_constraintStart_toEndOf="@id/id_home"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/search"
+            app:tint="@color/farm_green_dark" />
+
+        <ImageView
+            android:id="@+id/id_account"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/nav_icon_ripple"
+            android:contentDescription="@string/nav_account_content_description"
+            android:padding="6dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/id_search"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/account"
+            app:tint="@color/farm_green_dark" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

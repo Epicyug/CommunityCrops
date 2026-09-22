@@ -15,7 +15,7 @@
         android:layout_height="49dp"
         android:text="Address: 133 Church Rd, Medford, NJ"
         android:textColor="@color/black"
-        android:textSize="15dp"
+        android:textSize="15sp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -43,7 +43,7 @@
         android:layout_height="34dp"
         android:text="Reviews: 4.5/5"
         android:textColor="@color/black"
-        android:textSize="20dp"
+        android:textSize="20sp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -59,7 +59,7 @@
         android:gravity="center"
         android:text="Johnson's Corner Farm"
         android:textColor="@color/black"
-        android:textSize="30dp"
+        android:textSize="30sp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -74,7 +74,7 @@
         android:layout_height="39dp"
         android:text="Hours: 8AM - 7PM"
         android:textColor="@color/black"
-        android:textSize="20dp"
+        android:textSize="20sp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -89,7 +89,7 @@
         android:layout_height="31dp"
         android:text="Phone: (609) 654-8643"
         android:textColor="@color/black"
-        android:textSize="20dp"
+        android:textSize="20sp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -104,7 +104,7 @@
         android:layout_height="43dp"
         android:text="Items for Sale"
         android:textColor="@color/black"
-        android:textSize="25dp"
+        android:textSize="25sp"
         android:gravity="center_horizontal"
 
         app:layout_constraintBottom_toBottomOf="parent"
@@ -134,7 +134,7 @@
         android:gravity="center"
         android:text="Strawberry: $1.15/lb"
         android:textColor="@color/black"
-        android:textSize="18dp"
+        android:textSize="18sp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -150,7 +150,7 @@
         android:gravity="center"
         android:text="Peaches: $0.75/lb"
         android:textColor="@color/black"
-        android:textSize="20dp"
+        android:textSize="20sp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -166,7 +166,7 @@
         android:gravity="center"
         android:text="Blueberry: $2.00/lb"
         android:textColor="@color/black"
-        android:textSize="19dp"
+        android:textSize="19sp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -182,7 +182,7 @@
         android:gravity="center"
         android:text="Apples: $1.20/lb"
         android:textColor="@color/black"
-        android:textSize="20dp"
+        android:textSize="20sp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

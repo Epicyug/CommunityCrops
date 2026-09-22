@@ -97,11 +97,17 @@ public class MainPage extends AppCompatActivity {
         @Override
         public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
 
-            View myCustomView;
-            LayoutInflater layoutInflater =(LayoutInflater)mainActivityContext.getSystemService(Activity.LAYOUT_INFLATER_SERVICE);
-            myCustomView = layoutInflater.inflate(xml,null);
+            View myCustomView = convertView;
+            TextView leftText;
 
-            TextView leftText = myCustomView.findViewById(R.id.id_adapter_left);
+            if (myCustomView == null) {
+                LayoutInflater layoutInflater = (LayoutInflater) mainActivityContext.getSystemService(Activity.LAYOUT_INFLATER_SERVICE);
+                myCustomView = layoutInflater.inflate(xml, parent, false);
+                leftText = myCustomView.findViewById(R.id.id_adapter_left);
+                myCustomView.setTag(leftText);
+            } else {
+                leftText = (TextView) myCustomView.getTag();
+            }
 
             leftText.setText(nameList.get(position));
 

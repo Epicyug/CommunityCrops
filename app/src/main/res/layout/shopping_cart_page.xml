@@ -69,7 +69,7 @@
         android:gravity="center_horizontal"
         android:text="Shopping Cart"
         android:textColor="@color/black"
-        android:textSize="40dp"
+        android:textSize="40sp"
 
         app:layout_constraintBottom_toTopOf="@+id/tableRow"
         app:layout_constraintEnd_toEndOf="parent"
@@ -96,7 +96,7 @@
         android:layout_height="83dp"
         android:text="Apples  \nJohnson's Corner Farm\nQty: 4\nPrice: $4.80"
         android:textColor="@color/black"
-        android:textSize="16dp"
+        android:textSize="16sp"
 
         app:layout_constraintBottom_toTopOf="@+id/tableRow"
         app:layout_constraintEnd_toEndOf="parent"

@@ -19,7 +19,7 @@
         <activity
             android:name=".MainPage"
             android:exported="false"
-            android:label="title_activity_settings_page"
+            android:label="@string/title_activity_main"
             android:theme="@style/Theme.CC">
 
             <meta-data
@@ -58,7 +58,7 @@
         <activity
             android:name=".settingsPage"
             android:exported="false"
-            android:label="title_activity_settings_page"
+            android:label="@string/title_activity_settings"
             android:theme="@style/Theme.CC">
             <meta-data
                 android:name="android.app.lib_name"
@@ -68,7 +68,7 @@
         <activity
             android:name=".shoppingCartPage"
             android:exported="false"
-            android:label="title_activity_settings_page"
+            android:label="@string/title_activity_shopping_cart"
             android:theme="@style/Theme.CC">
             <meta-data
                 android:name="android.app.lib_name"
@@ -78,7 +78,7 @@
         <activity
             android:name=".searchPage"
             android:exported="false"
-            android:label="title_activity_settings_page"
+            android:label="@string/title_activity_search"
             android:theme="@style/Theme.CC">
             <meta-data
                 android:name="android.app.lib_name"
@@ -88,7 +88,7 @@
         <activity
             android:name=".loginPage"
             android:exported="false"
-            android:label="title_activity_settings_page"
+            android:label="@string/title_activity_login"
             android:theme="@style/Theme.CC">
             <meta-data
                 android:name="android.app.lib_name"

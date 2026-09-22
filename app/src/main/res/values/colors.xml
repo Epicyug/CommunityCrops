@@ -8,4 +8,14 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="green">#a7d3a6</color>
+
+    <!-- Brand palette -->
+    <color name="farm_green_dark">#3E7C4A</color>
+    <color name="farm_green">#5FA463</color>
+    <color name="farm_green_light">#a7d3a6</color>
+    <color name="farm_amber">#F2A93B</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="text_primary">#1B2B1D</color>
+    <color name="text_secondary">#4C5C4E</color>
+    <color name="divider">#D6E5D3</color>
 </resources>
