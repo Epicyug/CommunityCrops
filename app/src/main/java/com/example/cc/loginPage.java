@@ -30,7 +30,7 @@ public class loginPage extends AppCompatActivity {
                     Intent intent = new Intent(loginPage.this, MainPage.class);
                     startActivity(intent);
                 } else {
-                    Toast.makeText(loginPage.this, "Login Failed! /nCheck your Username of Password", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(loginPage.this, "Login failed. Check your username or password.", Toast.LENGTH_SHORT).show();
                 }
             }
         });

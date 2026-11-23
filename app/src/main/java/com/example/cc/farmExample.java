@@ -55,8 +55,7 @@ public class farmExample extends AppCompatActivity {
         back.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(farmExample.this, searchPage.class);
-                startActivity(intent);
+                finish();
             }
         });
     }

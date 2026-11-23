@@ -43,12 +43,7 @@
 
         <activity
             android:name=".farmExample"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+            android:exported="false">
 
             <meta-data
                 android:name="android.app.lib_name"
@@ -84,6 +79,12 @@
                 android:name="android.app.lib_name"
                 android:value="" />
         </activity>
+
+        <activity
+            android:name=".accountPage"
+            android:exported="false"
+            android:label="@string/title_activity_account"
+            android:theme="@style/Theme.CC" />
 
         <activity
             android:name=".loginPage"

@@ -67,7 +67,9 @@ public class shoppingCartPage extends AppCompatActivity {
         delete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                details.setText("Apples  \nJohnson's Corner Farm\nQty: 3\nPrice: $3.60");
+                details.setText("Your cart is empty");
+                delete.setVisibility(View.GONE);
+                checkOut.setEnabled(false);
             }
         });
 

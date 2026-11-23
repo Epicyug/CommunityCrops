@@ -17,7 +17,7 @@ public class accountPage extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.main_page);
+        setContentView(R.layout.account_page);
 
         settings = findViewById(R.id.id_settings);
         settings.setOnClickListener(new View.OnClickListener() {

@@ -19,8 +19,7 @@ public class settingsPage extends AppCompatActivity {
         back.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(settingsPage.this, MainPage.class);
-                startActivity(intent);
+                finish();
                 overridePendingTransition(R.anim.right_to_left, R.anim.left_to_right);
             }
         });
