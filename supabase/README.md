@@ -13,6 +13,8 @@ The publishable key is safe to ship in the app; access is controlled by row-leve
 | `migrations/002_functions.sql` | Sign-up trigger, `checkout()`, `pay_order()` (fake payment), `request_restock()`, auto-buy trigger |
 | `migrations/003_rls.sql` | Row-level security rules |
 | `migrations/004_private_helpers.sql` | Moves policy helper functions out of the public API |
+| `migrations/005_complete_orders.sql` | Marks an order completed (or cancelled) once every farm in it is done |
+| `migrations/006_restore_stock_on_cancel.sql` | Puts stock back on sale when a farm cancels its part of an order |
 | `seed.sql` | Demo accounts, 8 farms, 28 listings |
 
 ## Demo accounts

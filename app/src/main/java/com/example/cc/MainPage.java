@@ -1,6 +1,7 @@
 package com.example.cc;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -37,6 +38,12 @@ public class MainPage extends AppCompatActivity {
         listView = findViewById(R.id.id_main_list);
         status = findViewById(R.id.homeStatus);
 
+        if (!BuildConfig.HAS_MAPS_KEY) {
+            findViewById(R.id.farmMap).setVisibility(View.GONE);
+            findViewById(R.id.mapMissing).setVisibility(View.VISIBLE);
+            loadFarms();
+            return;
+        }
         SupportMapFragment mapFragment =
                 (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.farmMap);
         mapFragment.getMapAsync(googleMap -> {

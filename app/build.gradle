@@ -23,6 +23,7 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         manifestPlaceholders = [MAPS_API_KEY: localProps.getProperty('MAPS_API_KEY', '')]
+        buildConfigField "boolean", "HAS_MAPS_KEY", localProps.getProperty('MAPS_API_KEY', '').trim().isEmpty() ? "false" : "true"
         buildConfigField "String", "SUPABASE_URL", "\"https://jmlkwxomorkxevxtqqbf.supabase.co\""
         buildConfigField "String", "SUPABASE_KEY", "\"sb_publishable_6PKrulhE-dJljCP7C5A-rA_HAeDyZpP\""
     }
