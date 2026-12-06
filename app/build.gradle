@@ -3,6 +3,12 @@ plugins {
     id 'com.google.gms.google-services'
 }
 
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+
 android {
     namespace 'com.example.cc'
     compileSdk 35
@@ -16,6 +22,7 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
+        manifestPlaceholders = [MAPS_API_KEY: localProps.getProperty('MAPS_API_KEY', '')]
         buildConfigField "String", "SUPABASE_URL", "\"https://jmlkwxomorkxevxtqqbf.supabase.co\""
         buildConfigField "String", "SUPABASE_KEY", "\"sb_publishable_6PKrulhE-dJljCP7C5A-rA_HAeDyZpP\""
     }

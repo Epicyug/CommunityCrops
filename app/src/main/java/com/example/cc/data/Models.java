@@ -1,0 +1,127 @@
+package com.example.cc.data;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+public final class Models {
+
+    private Models() {
+    }
+
+    public static class FarmRef {
+        public long farm_id;
+        public String farm_name;
+    }
+
+    public static class Farm {
+        public long farm_id;
+        public String farm_name;
+        public String description;
+        public String street;
+        public String city;
+        public String state;
+        public String zip;
+        public double latitude;
+        public double longitude;
+
+        public String address() {
+            return street + ", " + city + ", " + state + " " + zip;
+        }
+    }
+
+    public static class Listing {
+        public long listing_id;
+        public long farm_id;
+        public String product_name;
+        public String category;
+        public String unit;
+        public double price;
+        public int quantity_available;
+        public boolean is_active;
+        public FarmRef farms;
+
+        public String priceLabel() {
+            return money(price) + " / " + unit.toLowerCase(Locale.US);
+        }
+
+        public String farmName() {
+            return farms == null ? "" : farms.farm_name;
+        }
+
+        public boolean soldOut() {
+            return quantity_available <= 0;
+        }
+
+        public String stockLabel() {
+            if (soldOut()) {
+                return "Sold out";
+            }
+            if (quantity_available < 30) {
+                return "Only " + quantity_available + " left";
+            }
+            return quantity_available + " in stock";
+        }
+    }
+
+    public static class CartItem {
+        public long cart_item_id;
+        public int quantity;
+        public Listing produce_listings;
+
+        public double lineTotal() {
+            return quantity * produce_listings.price;
+        }
+    }
+
+    public static class ProductRef {
+        public String product_name;
+    }
+
+    public static class OrderItem {
+        public int quantity;
+        public double unit_price;
+        public ProductRef produce_listings;
+    }
+
+    public static class OrderFarm {
+        public long farm_id;
+        public String fulfillment_type;
+        public String fulfillment_status;
+        public String scheduled_date;
+        public FarmRef farms;
+    }
+
+    public static class Order {
+        public long order_id;
+        public String order_date;
+        public String status;
+        public String payment_status;
+        public boolean is_auto_buy;
+        public List<OrderItem> order_items = new ArrayList<>();
+        public List<OrderFarm> order_farms = new ArrayList<>();
+
+        public double total() {
+            double sum = 0;
+            for (OrderItem item : order_items) {
+                sum += item.quantity * item.unit_price;
+            }
+            return sum;
+        }
+
+        public boolean awaitingPayment() {
+            return "PENDING".equals(status) && "UNPAID".equals(payment_status);
+        }
+    }
+
+    public static class RestockRequest {
+        public long request_id;
+        public int quantity;
+        public String status;
+        public Listing produce_listings;
+    }
+
+    public static String money(double amount) {
+        return String.format(Locale.US, "$%.2f", amount);
+    }
+}
