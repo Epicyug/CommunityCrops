@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/farm_green_light"
     android:orientation="vertical"
-    tools:context=".searchPage">
+    tools:context=".SearchTab">
 
     <EditText
         android:id="@+id/text"
@@ -68,6 +68,4 @@
         android:layout_weight="1"
         android:divider="@null"
         android:dividerHeight="8dp" />
-
-    <include layout="@layout/bottom_nav" />
 </LinearLayout>

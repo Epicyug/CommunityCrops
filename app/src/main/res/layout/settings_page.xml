@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/farm_green_light"
     android:orientation="vertical"
-    tools:context=".settingsPage">
+    tools:context=".SettingsTab">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -40,6 +40,4 @@
                 android:textSize="13sp" />
         </LinearLayout>
     </ScrollView>
-
-    <include layout="@layout/bottom_nav" />
 </LinearLayout>

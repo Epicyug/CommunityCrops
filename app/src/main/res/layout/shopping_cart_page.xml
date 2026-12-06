@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/farm_green_light"
     android:orientation="vertical"
-    tools:context=".shoppingCartPage">
+    tools:context=".CartTab">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -79,6 +79,4 @@
             android:text="Check out"
             app:cornerRadius="16dp" />
     </LinearLayout>
-
-    <include layout="@layout/bottom_nav" />
 </LinearLayout>

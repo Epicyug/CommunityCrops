@@ -32,7 +32,7 @@ public class farmExample extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.farm_example);
-        BottomNav.setup(this, 0);
+        BottomNav.setup(this, tab -> MainPage.openTab(this, tab));
 
         farmId = getIntent().getLongExtra(EXTRA_FARM_ID, -1);
         status = findViewById(R.id.farmStatus);

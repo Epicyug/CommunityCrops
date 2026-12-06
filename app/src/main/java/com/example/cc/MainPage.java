@@ -1,165 +1,76 @@
 package com.example.cc;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.ListView;
-import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
-import com.example.cc.data.AppSettings;
-import com.example.cc.data.Json;
-import com.example.cc.data.Models;
-import com.example.cc.data.SupabaseClient;
-
-import org.osmdroid.config.Configuration;
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
-import org.osmdroid.util.BoundingBox;
-import org.osmdroid.util.GeoPoint;
-import org.osmdroid.views.MapView;
-import org.osmdroid.views.overlay.CopyrightOverlay;
-import org.osmdroid.views.overlay.Marker;
-
-import java.util.ArrayList;
-import java.util.List;
-
+/**
+ * The buyer's main screen: one bottom nav bar that stays still, with the tab pages swapped above
+ * it. Moving to a tab on the right slides the pages left; moving to one on the left slides them
+ * right.
+ */
 public class MainPage extends AppCompatActivity {
 
-    private static final GeoPoint LAFAYETTE = new GeoPoint(40.4237, -86.9212);
-    private static final String MAP_USER_AGENT = "CommunityCrops-Android/" + BuildConfig.VERSION_NAME;
-    private static final double START_ZOOM = 10.0;
-    private static final int MAP_PADDING_PX = 80;
+    public static final int SETTINGS = 0;
+    public static final int CART = 1;
+    public static final int HOME = 2;
+    public static final int SEARCH = 3;
+    public static final int ACCOUNT = 4;
 
-    private MapView map;
-    private List<Models.Farm> farms;
-    private ListView listView;
-    private TextView status;
-    private String mapLimit = "";
+    private static final int[] TITLES = {
+            R.string.title_activity_settings, R.string.title_activity_shopping_cart,
+            R.string.title_activity_main, R.string.title_activity_search, R.string.title_activity_account
+    };
+    private static final String EXTRA_TAB = "tab";
+    private static final String STATE_TAB = "current_tab";
+
+    private int current = HOME;
+
+    /** Shows a tab: directly when already in MainPage, otherwise by returning to it. */
+    public static void openTab(Activity from, int tab) {
+        if (from instanceof MainPage) {
+            ((MainPage) from).showTab(tab);
+            return;
+        }
+        Intent intent = new Intent(from, MainPage.class);
+        intent.putExtra(EXTRA_TAB, tab);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        from.startActivity(intent);
+        from.finish();
+        // The page on top fades away; the nav bar underneath is in the same place, so it stays still.
+        from.overridePendingTransition(0, android.R.anim.fade_out);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Configuration.getInstance().setUserAgentValue(MAP_USER_AGENT);
-        setContentView(R.layout.main_page);
-        BottomNav.setup(this, R.id.id_home);
+        setContentView(R.layout.main_tabs);
 
-        listView = findViewById(R.id.id_main_list);
-        status = findViewById(R.id.homeStatus);
-
-        map = findViewById(R.id.farmMap);
-        map.setTileSource(TileSourceFactory.MAPNIK);
-        map.setMultiTouchControls(true);
-        map.getController().setZoom(START_ZOOM);
-        map.getController().setCenter(LAFAYETTE);
-
-        loadFarms();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        map.onResume();
-        if (!limitKey().equals(mapLimit)) {
-            showFarmsOnMap();
+        if (savedInstanceState != null) {
+            current = savedInstanceState.getInt(STATE_TAB, HOME);
+        } else {
+            current = getIntent().getIntExtra(EXTRA_TAB, HOME);
+            getSupportFragmentManager().beginTransaction()
+                    .add(R.id.tabContainer, create(current), tag(current))
+                    .commit();
         }
-        loadListings();
-    }
+        BottomNav.setup(this, this::showTab);
+        showSelected();
 
-    @Override
-    protected void onPause() {
-        super.onPause();
-        map.onPause();
-    }
-
-    private void loadFarms() {
-        SupabaseClient.getInstance(this).get("farms?select=*&order=farm_name", new SupabaseClient.ApiCallback() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
-            public void onSuccess(String body) {
-                farms = Json.list(body, Models.Farm.class);
-                showFarmsOnMap();
-            }
-
-            @Override
-            public void onError(String message) {
-                status.setText(message);
-            }
-        });
-    }
-
-    private void showFarmsOnMap() {
-        if (farms == null) {
-            return;
-        }
-        mapLimit = limitKey();
-        map.getOverlays().clear();
-        map.getOverlays().add(new CopyrightOverlay(this));
-        List<GeoPoint> points = new ArrayList<>();
-        for (Models.Farm farm : farms) {
-            if (!farm.withinLimit(this)) {
-                continue;
-            }
-            GeoPoint position = new GeoPoint(farm.latitude, farm.longitude);
-            Marker marker = new Marker(map);
-            marker.setPosition(position);
-            marker.setIcon(ContextCompat.getDrawable(this, R.drawable.map_pin));
-            marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
-            marker.setTitle(farm.farm_name);
-            marker.setSnippet(farm.city + " · tap again to visit");
-            long farmId = farm.farm_id;
-            marker.setOnMarkerClickListener((tapped, mapView) -> {
-                if (tapped.isInfoWindowShown()) {
-                    farmExample.open(this, farmId);
+            public void handleOnBackPressed() {
+                if (current == HOME) {
+                    moveTaskToBack(true);
                 } else {
-                    tapped.showInfoWindow();
+                    showTab(HOME);
                 }
-                return true;
-            });
-            map.getOverlays().add(marker);
-            points.add(position);
-        }
-        map.invalidate();
-        if (points.size() == 1) {
-            map.getController().setCenter(points.get(0));
-        } else if (points.size() > 1) {
-            BoundingBox box = BoundingBox.fromGeoPointsSafe(points);
-            // osmdroid loops forever if it zooms before the map has a size (for example when the
-            // page is rebuilt in the background after a theme change), so wait for the first layout.
-            if (map.getWidth() > 0 && map.getHeight() > 0) {
-                map.zoomToBoundingBox(box, false, MAP_PADDING_PX);
-            } else {
-                map.addOnFirstLayoutListener((view, left, top, right, bottom) ->
-                        map.zoomToBoundingBox(box, false, MAP_PADDING_PX));
-            }
-        }
-    }
-
-    /** Changes whenever a setting that decides which farms are shown changes. */
-    private static String limitKey() {
-        return AppSettings.maxDistance() + " " + AppSettings.unit() + " " + AppSettings.useLocation();
-    }
-
-    private void loadListings() {
-        String query = "produce_listings?select=*,farms(farm_id,farm_name,latitude,longitude)"
-                + "&is_active=eq.true&quantity_available=gt.0&order=product_name";
-        SupabaseClient.getInstance(this).get(query, new SupabaseClient.ApiCallback() {
-            @Override
-            public void onSuccess(String body) {
-                List<Models.Listing> all = Json.list(body, Models.Listing.class);
-                List<Models.Listing> listings = Models.nearby(MainPage.this, all);
-                if (listings.isEmpty()) {
-                    status.setText(all.isEmpty() ? "Nothing is for sale right now."
-                            : "No farms within " + AppSettings.distanceLabel(AppSettings.maxDistance())
-                            + ". Raise the limit in Settings.");
-                } else {
-                    status.setText("");
-                }
-                listView.setAdapter(new ListingAdapter(MainPage.this, listings, true));
-            }
-
-            @Override
-            public void onError(String message) {
-                status.setText(message);
             }
         });
     }
@@ -167,6 +78,77 @@ public class MainPage extends AppCompatActivity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        BottomNav.onNewIntent(this, intent);
+        if (intent.hasExtra(EXTRA_TAB)) {
+            switchTo(intent.getIntExtra(EXTRA_TAB, HOME), false);
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(STATE_TAB, current);
+    }
+
+    public void showTab(int tab) {
+        switchTo(tab, true);
+    }
+
+    private void switchTo(int tab, boolean animate) {
+        FragmentManager fragments = getSupportFragmentManager();
+        if (fragments.isStateSaved()) {
+            return;
+        }
+        Fragment from = fragments.findFragmentByTag(tag(current));
+        Fragment to = fragments.findFragmentByTag(tag(tab));
+        if (tab == current) {
+            if (to instanceof TabFragment) {
+                ((TabFragment) to).refresh();
+            }
+            return;
+        }
+
+        FragmentTransaction transaction = fragments.beginTransaction().setReorderingAllowed(true);
+        if (animate) {
+            boolean towardsRight = tab > current;
+            transaction.setCustomAnimations(
+                    towardsRight ? R.anim.slide_in_right : R.anim.slide_in_left,
+                    towardsRight ? R.anim.slide_out_left : R.anim.slide_out_right);
+        }
+        if (to == null) {
+            transaction.add(R.id.tabContainer, create(tab), tag(tab));
+        } else {
+            transaction.show(to);
+        }
+        if (from != null) {
+            transaction.hide(from);
+        }
+        transaction.commit();
+
+        current = tab;
+        showSelected();
+    }
+
+    private void showSelected() {
+        BottomNav.highlight(this, current);
+        setTitle(TITLES[current]);
+    }
+
+    private static String tag(int tab) {
+        return "tab_" + tab;
+    }
+
+    private static Fragment create(int tab) {
+        switch (tab) {
+            case SETTINGS:
+                return new SettingsTab();
+            case CART:
+                return new CartTab();
+            case SEARCH:
+                return new SearchTab();
+            case ACCOUNT:
+                return new AccountTab();
+            default:
+                return new HomeTab();
+        }
     }
 }

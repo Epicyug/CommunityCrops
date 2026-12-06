@@ -1,7 +1,6 @@
 package com.example.cc;
 
 import android.Manifest;
-import android.content.Intent;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
@@ -9,25 +8,25 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
 import com.example.cc.data.AppSettings;
 import com.example.cc.data.SupabaseClient;
 
-public class settingsPage extends AppCompatActivity {
+public class SettingsTab extends TabFragment {
 
     private LinearLayout sections;
 
     private final ActivityResultLauncher<String[]> askLocation = registerForActivityResult(
             new ActivityResultContracts.RequestMultiplePermissions(), result -> {
-                boolean granted = AppSettings.hasLocationPermission(this);
+                boolean granted = AppSettings.hasLocationPermission(host());
                 AppSettings.setUseLocation(granted);
                 if (!granted) {
-                    new AlertDialog.Builder(this)
+                    new AlertDialog.Builder(host())
                             .setMessage("Location access was not allowed, so distances are measured from "
                                     + AppSettings.DEFAULT_PLACE + ".")
                             .setPositiveButton("OK", null)
@@ -36,18 +35,20 @@ public class settingsPage extends AppCompatActivity {
                 render();
             });
 
+    public SettingsTab() {
+        super(R.layout.settings_page);
+    }
+
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.settings_page);
-        BottomNav.setup(this, R.id.id_settings);
+    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
         LinearLayout list = findViewById(R.id.settingsList);
-        sections = new LinearLayout(this);
+        sections = new LinearLayout(host());
         sections.setOrientation(LinearLayout.VERTICAL);
         list.addView(sections, 0);
 
-        findViewById(R.id.id_logout).setOnClickListener(v -> AppNavigator.logOut(this));
+        findViewById(R.id.id_logout).setOnClickListener(v -> AppNavigator.logOut(host()));
         ((TextView) findViewById(R.id.settingsVersion)).setText("CommunityCrops " + BuildConfig.VERSION_NAME);
         render();
     }
@@ -77,21 +78,21 @@ public class settingsPage extends AppCompatActivity {
                 distances, AppSettings::distanceLabel, AppSettings.maxDistance(), AppSettings::setMaxDistance);
         choiceRow(farms, "Distance unit", AppSettings.unit().label,
                 AppSettings.Unit.values(), u -> u.label, AppSettings.unit(), AppSettings::setUnit);
-        boolean located = AppSettings.useLocation() && AppSettings.hasLocationPermission(this);
+        boolean located = AppSettings.useLocation() && AppSettings.hasLocationPermission(host());
         switchRow(farms, "Use my location",
                 located ? "Distances are measured from where you are"
                         : "Distances are measured from " + AppSettings.DEFAULT_PLACE,
                 located, this::setUseLocation);
 
         LinearLayout account = section("Account");
-        String name = SupabaseClient.getInstance(this).getSession().getFullName();
+        String name = SupabaseClient.getInstance(host()).getSession().getFullName();
         View signedIn = row(account, "Signed in as", name == null || name.isEmpty() ? "Buyer" : name);
         signedIn.setClickable(false);
         signedIn.setBackground(null);
     }
 
     private void setUseLocation(boolean use) {
-        if (use && !AppSettings.hasLocationPermission(this)) {
+        if (use && !AppSettings.hasLocationPermission(host())) {
             askLocation.launch(new String[]{
                     Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION});
             return;
@@ -100,15 +101,15 @@ public class settingsPage extends AppCompatActivity {
     }
 
     private LinearLayout section(String title) {
-        TextView header = new TextView(this);
+        TextView header = new TextView(host());
         header.setText(title);
         header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        header.setTextColor(getColor(R.color.text_primary));
+        header.setTextColor(host().getColor(R.color.text_primary));
         header.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
         header.setPadding(dp(4), sections.getChildCount() == 0 ? 0 : dp(20), 0, dp(8));
         sections.addView(header);
 
-        LinearLayout card = new LinearLayout(this);
+        LinearLayout card = new LinearLayout(host());
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackgroundResource(R.drawable.rounded_card_bg);
         card.setElevation(dp(1));
@@ -119,14 +120,14 @@ public class settingsPage extends AppCompatActivity {
 
     private View row(LinearLayout card, String title, String value) {
         if (card.getChildCount() > 0) {
-            View divider = new View(this);
-            divider.setBackgroundColor(getColor(R.color.divider));
+            View divider = new View(host());
+            divider.setBackgroundColor(host().getColor(R.color.divider));
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, Math.max(1, dp(1) / 2));
             params.setMarginStart(dp(16));
             card.addView(divider, params);
         }
-        View row = LayoutInflater.from(this).inflate(R.layout.settings_row, card, false);
+        View row = LayoutInflater.from(host()).inflate(R.layout.settings_row, card, false);
         ((TextView) row.findViewById(R.id.settingTitle)).setText(title);
         ((TextView) row.findViewById(R.id.settingValue)).setText(value);
         card.addView(row);
@@ -153,7 +154,7 @@ public class settingsPage extends AppCompatActivity {
                     selected = i;
                 }
             }
-            new AlertDialog.Builder(this)
+            new AlertDialog.Builder(host())
                     .setTitle(title)
                     .setSingleChoiceItems(names, selected, (dialog, which) -> {
                         dialog.dismiss();
@@ -181,9 +182,4 @@ public class settingsPage extends AppCompatActivity {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
-    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        BottomNav.onNewIntent(this, intent);
-    }
 }

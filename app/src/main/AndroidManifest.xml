@@ -52,41 +52,9 @@
                 android:value="" />
         </activity>
 
-        <activity
-            android:name=".settingsPage"
-            android:exported="false"
-            android:label="@string/title_activity_settings"
-            android:theme="@style/Theme.CC">
-            <meta-data
-                android:name="android.app.lib_name"
-                android:value="" />
-        </activity>
 
-        <activity
-            android:name=".shoppingCartPage"
-            android:exported="false"
-            android:label="@string/title_activity_shopping_cart"
-            android:theme="@style/Theme.CC">
-            <meta-data
-                android:name="android.app.lib_name"
-                android:value="" />
-        </activity>
 
-        <activity
-            android:name=".searchPage"
-            android:exported="false"
-            android:label="@string/title_activity_search"
-            android:theme="@style/Theme.CC">
-            <meta-data
-                android:name="android.app.lib_name"
-                android:value="" />
-        </activity>
 
-        <activity
-            android:name=".accountPage"
-            android:exported="false"
-            android:label="@string/title_activity_account"
-            android:theme="@style/Theme.CC" />
 
         <activity
             android:name=".loginPage"

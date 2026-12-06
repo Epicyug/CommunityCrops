@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/farm_green_light"
     android:orientation="vertical"
-    tools:context=".MainPage">
+    tools:context=".HomeTab">
 
     <androidx.cardview.widget.CardView
         xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -54,6 +54,4 @@
         android:divider="@null"
         android:dividerHeight="8dp"
         android:paddingBottom="8dp" />
-
-    <include layout="@layout/bottom_nav" />
 </LinearLayout>

@@ -1,14 +1,13 @@
 package com.example.cc;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.cc.data.Json;
 import com.example.cc.data.Models;
@@ -21,18 +20,20 @@ import com.google.gson.JsonParser;
 
 import java.util.List;
 
-public class accountPage extends AppCompatActivity {
+public class AccountTab extends TabFragment {
 
     private TextView status;
     private LinearLayout orders;
     private LinearLayout restocks;
     private TextView restockHeader;
 
+    public AccountTab() {
+        super(R.layout.account_page);
+    }
+
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.account_page);
-        BottomNav.setup(this, R.id.id_account);
+    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
         status = findViewById(R.id.accountStatus);
         orders = findViewById(R.id.accountOrders);
@@ -45,20 +46,12 @@ public class accountPage extends AppCompatActivity {
     }
 
     @Override
-    protected void onResume() {
-        super.onResume();
-        reload();
-    }
-
-    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        BottomNav.onNewIntent(this, intent);
+    protected void onShown() {
         reload();
     }
 
     private SupabaseClient client() {
-        return SupabaseClient.getInstance(this);
+        return SupabaseClient.getInstance(host());
     }
 
     private void reload() {
@@ -106,7 +99,7 @@ public class accountPage extends AppCompatActivity {
     }
 
     private void cancelRestock(Models.RestockRequest request) {
-        new AlertDialog.Builder(this)
+        new AlertDialog.Builder(host())
                 .setMessage("Stop waiting for " + request.produce_listings.product_name + "?")
                 .setPositiveButton("Stop auto-buy", (dialog, which) -> {
                     JsonObject change = new JsonObject();
@@ -120,7 +113,7 @@ public class accountPage extends AppCompatActivity {
 
                                 @Override
                                 public void onError(String message) {
-                                    ShopActions.toast(accountPage.this, message);
+                                    ShopActions.toast(host(), message);
                                 }
                             });
                 })
@@ -140,7 +133,7 @@ public class accountPage extends AppCompatActivity {
                 status.setText(rows.isEmpty() ? "No orders yet." : "");
                 for (Models.Order order : rows) {
                     orders.addView(card(describe(order), order.awaitingPayment()
-                            ? v -> shoppingCartPage.askForPayment(accountPage.this, order.order_id, Models.money(order.total()))
+                            ? v -> CartTab.askForPayment(host(), order.order_id, Models.money(order.total()))
                             : null));
                 }
             }
@@ -175,7 +168,7 @@ public class accountPage extends AppCompatActivity {
     }
 
     private View card(String text, View.OnClickListener onClick) {
-        View row = LayoutInflater.from(this).inflate(R.layout.main_page_adapter, orders, false);
+        View row = LayoutInflater.from(host()).inflate(R.layout.main_page_adapter, orders, false);
         ((TextView) row.findViewById(R.id.id_adapter_left)).setText(text);
         row.setPadding(0, 16, 0, 0);
         if (onClick != null) {

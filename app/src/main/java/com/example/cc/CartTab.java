@@ -1,6 +1,6 @@
 package com.example.cc;
 
-import android.content.Intent;
+import android.app.Activity;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,8 +8,8 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
 import com.example.cc.data.AppSettings;
@@ -23,7 +23,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-public class shoppingCartPage extends AppCompatActivity {
+public class CartTab extends TabFragment {
 
     private final Map<Long, Boolean> deliveryByFarm = new LinkedHashMap<>();
     private List<Models.CartItem> items;
@@ -36,11 +36,13 @@ public class shoppingCartPage extends AppCompatActivity {
     private TextView total;
     private Button checkout;
 
+    public CartTab() {
+        super(R.layout.shopping_cart_page);
+    }
+
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.shopping_cart_page);
-        BottomNav.setup(this, R.id.id_cart);
+    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
         status = findViewById(R.id.id_details);
         itemsContainer = findViewById(R.id.cartItems);
@@ -53,13 +55,12 @@ public class shoppingCartPage extends AppCompatActivity {
     }
 
     @Override
-    protected void onResume() {
-        super.onResume();
+    protected void onShown() {
         loadCart();
     }
 
     private SupabaseClient client() {
-        return SupabaseClient.getInstance(this);
+        return SupabaseClient.getInstance(host());
     }
 
     private void loadCart() {
@@ -101,14 +102,14 @@ public class shoppingCartPage extends AppCompatActivity {
     }
 
     private View buildRow(Models.CartItem item) {
-        View row = LayoutInflater.from(this).inflate(R.layout.cart_row, itemsContainer, false);
+        View row = LayoutInflater.from(host()).inflate(R.layout.cart_row, itemsContainer, false);
         Models.Listing listing = item.produce_listings;
         ((TextView) row.findViewById(R.id.cartRowTitle)).setText(listing.product_name);
         ((TextView) row.findViewById(R.id.cartRowSubtitle)).setText(listing.farmName() + " · " + listing.priceLabel());
         TextView lineTotal = row.findViewById(R.id.cartRowTotal);
         if (!listing.is_active || item.quantity > listing.quantity_available) {
             lineTotal.setText("Only " + listing.quantity_available + " available — lower the quantity");
-            lineTotal.setTextColor(getColor(R.color.farm_amber));
+            lineTotal.setTextColor(host().getColor(R.color.farm_amber));
         } else {
             lineTotal.setText(Models.money(item.lineTotal()));
         }
@@ -119,7 +120,7 @@ public class shoppingCartPage extends AppCompatActivity {
     }
 
     private View buildFulfillmentRow(long farmId, String farmName) {
-        SwitchCompat toggle = new SwitchCompat(this);
+        SwitchCompat toggle = new SwitchCompat(host());
         Boolean chosen = deliveryByFarm.get(farmId);
         boolean delivery = chosen != null ? chosen : AppSettings.deliverByDefault();
         deliveryByFarm.put(farmId, delivery);
@@ -143,14 +144,14 @@ public class shoppingCartPage extends AppCompatActivity {
 
             @Override
             public void onError(String message) {
-                ShopActions.toast(shoppingCartPage.this, message);
+                ShopActions.toast(host(), message);
             }
         };
         String filter = "cart_items?cart_item_id=eq." + item.cart_item_id;
         if (quantity <= 0) {
             client().delete(filter, reload);
         } else if (quantity > item.produce_listings.quantity_available) {
-            ShopActions.toast(this, "Only " + item.produce_listings.quantity_available + " available.");
+            ShopActions.toast(host(), "Only " + item.produce_listings.quantity_available + " available.");
         } else {
             JsonObject change = new JsonObject();
             change.addProperty("quantity", quantity);
@@ -176,19 +177,19 @@ public class shoppingCartPage extends AppCompatActivity {
                 checkout.setEnabled(true);
                 long orderId = Long.parseLong(body.trim());
                 deliveryByFarm.clear();
-                askForPayment(shoppingCartPage.this, orderId, amount);
+                askForPayment(host(), orderId, amount);
             }
 
             @Override
             public void onError(String message) {
                 checkout.setEnabled(true);
-                ShopActions.toast(shoppingCartPage.this, message);
+                ShopActions.toast(host(), message);
                 loadCart();
             }
         });
     }
 
-    static void askForPayment(AppCompatActivity activity, long orderId, String amount) {
+    static void askForPayment(Activity activity, long orderId, String amount) {
         new AlertDialog.Builder(activity)
                 .setTitle("Pay for order #" + orderId)
                 .setMessage("Total: " + amount + "\n\nDemo payment — no real card is charged.")
@@ -213,18 +214,8 @@ public class shoppingCartPage extends AppCompatActivity {
                 .show();
     }
 
-    private static void openOrders(AppCompatActivity activity) {
-        Intent intent = new Intent(activity, accountPage.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
-        activity.startActivity(intent);
-        if (!(activity instanceof accountPage)) {
-            activity.finish();
-        }
+    private static void openOrders(Activity activity) {
+        MainPage.openTab(activity, MainPage.ACCOUNT);
     }
 
-    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        BottomNav.onNewIntent(this, intent);
-    }
 }

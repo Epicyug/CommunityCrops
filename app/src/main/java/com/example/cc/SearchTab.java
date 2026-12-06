@@ -1,7 +1,6 @@
 package com.example.cc;
 
 import android.net.Uri;
-import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -14,7 +13,8 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+
+import androidx.annotation.NonNull;
 
 import com.example.cc.data.AppSettings;
 import com.example.cc.data.Json;
@@ -24,7 +24,7 @@ import com.example.cc.data.SupabaseClient;
 import java.util.ArrayList;
 import java.util.List;
 
-public class searchPage extends AppCompatActivity {
+public class SearchTab extends TabFragment {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private Runnable pendingSearch;
@@ -36,11 +36,13 @@ public class searchPage extends AppCompatActivity {
     private LinearLayout farmsList;
     private ListView results;
 
+    public SearchTab() {
+        super(R.layout.search_page);
+    }
+
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.search_page);
-        BottomNav.setup(this, R.id.id_search);
+    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
         status = findViewById(R.id.searchStatus);
         farmsHeader = findViewById(R.id.searchFarmsHeader);
@@ -66,8 +68,7 @@ public class searchPage extends AppCompatActivity {
     }
 
     @Override
-    protected void onResume() {
-        super.onResume();
+    protected void onShown() {
         if (latestTerm.length() >= 2) {
             search(latestTerm);
         }
@@ -97,7 +98,7 @@ public class searchPage extends AppCompatActivity {
     private void search(String term) {
         String pattern = Uri.encode("*" + term.replace("*", "").replace(",", " ") + "*");
         status.setText("Searching...");
-        SupabaseClient client = SupabaseClient.getInstance(this);
+        SupabaseClient client = SupabaseClient.getInstance(host());
 
         client.get("farms?select=*&farm_name=ilike." + pattern + "&order=farm_name&limit=5", new SupabaseClient.ApiCallback() {
             @Override
@@ -107,7 +108,7 @@ public class searchPage extends AppCompatActivity {
                 }
                 List<Models.Farm> farms = new ArrayList<>();
                 for (Models.Farm farm : Json.list(body, Models.Farm.class)) {
-                    if (farm.withinLimit(searchPage.this)) {
+                    if (farm.withinLimit(host())) {
                         farms.add(farm);
                     }
                 }
@@ -127,9 +128,9 @@ public class searchPage extends AppCompatActivity {
                 if (!term.equals(latestTerm)) {
                     return;
                 }
-                List<Models.Listing> listings = Models.nearby(searchPage.this, Json.list(body, Models.Listing.class));
+                List<Models.Listing> listings = Models.nearby(host(), Json.list(body, Models.Listing.class));
                 produceHeader.setVisibility(listings.isEmpty() ? View.GONE : View.VISIBLE);
-                results.setAdapter(new ListingAdapter(searchPage.this, listings, true));
+                results.setAdapter(new ListingAdapter(host(), listings, true));
                 updateStatus();
             }
 
@@ -144,10 +145,10 @@ public class searchPage extends AppCompatActivity {
         farmsList.removeAllViews();
         farmsHeader.setVisibility(farms.isEmpty() ? View.GONE : View.VISIBLE);
         for (Models.Farm farm : farms) {
-            View row = LayoutInflater.from(this).inflate(R.layout.main_page_adapter, farmsList, false);
+            View row = LayoutInflater.from(host()).inflate(R.layout.main_page_adapter, farmsList, false);
             ((TextView) row.findViewById(R.id.id_adapter_left)).setText(farm.farm_name + "\n" + farm.city);
             row.setPadding(0, 0, 0, 16);
-            row.setOnClickListener(v -> farmExample.open(this, farm.farm_id));
+            row.setOnClickListener(v -> farmExample.open(host(), farm.farm_id));
             farmsList.addView(row);
         }
         updateStatus();
@@ -161,9 +162,4 @@ public class searchPage extends AppCompatActivity {
         status.setText(none ? "No farms or produce" + where + " match \"" + latestTerm + "\"." : "");
     }
 
-    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        BottomNav.onNewIntent(this, intent);
-    }
 }
