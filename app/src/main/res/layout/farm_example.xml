@@ -23,7 +23,8 @@
             android:background="@drawable/nav_icon_ripple"
             android:contentDescription="Back"
             android:padding="10dp"
-            app:srcCompat="@drawable/back_icon" />
+            app:srcCompat="@drawable/back_icon"
+            app:tint="@color/text_primary" />
 
         <TextView
             android:id="@+id/farmName"
