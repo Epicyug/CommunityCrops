@@ -7,7 +7,6 @@
     android:orientation="vertical"
     tools:context=".MainPage">
 
-    <!-- The current tab's page slides in and out here; the nav bar below stays put. -->
     <FrameLayout
         android:id="@+id/tabContainer"
         android:layout_width="match_parent"

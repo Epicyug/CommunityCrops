@@ -14,32 +14,4 @@
     <string name="nav_home_content_description">Home</string>
     <string name="nav_search_content_description">Search</string>
     <string name="nav_account_content_description">Account</string>
-    <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
-
-    <string name="hello_first_fragment">Hello first fragment</string>
-    <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
-
-    <string-array name="locations">
-        <item>Jersey Shore Alpacas</item>
-        <item>Duke Farms</item>
-        <item>Delicious Orchards</item>
-        <item>Beach Plum Farm</item>
-        <item>Howling Woods Farm</item>
-        <item>Johnsons Corner Farm</item>
-        <item>Terhune Orchards</item>
-        <item>Holland Ridge Farms</item>
-        <item>Hacklebarney Farm Cider Mill</item>
-        <item>Howell Living History Farm</item>
-        <item>Duchess Farms</item>
-        <item>Mayflower Honey Farm</item>
-        <item>Samhith Manoj</item>
-        <item>Aarav Samal</item>
-        <item>Dheebhan Jeganathan</item>
-        <item>Shrihith Manoj</item>
-        <item>Srivatsa Kuchibhotla</item>
-    </string-array>
 </resources>

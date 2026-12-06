@@ -7,10 +7,6 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
-/**
- * A page shown in MainPage above the shared bottom nav bar. Tabs are kept alive and only hidden
- * when another tab is shown, so onShown/onHidden stand in for an activity's onResume/onPause.
- */
 public abstract class TabFragment extends Fragment {
 
     private Activity attached;
@@ -25,7 +21,6 @@ public abstract class TabFragment extends Fragment {
         attached = requireActivity();
     }
 
-    /** The activity this tab lives in. Still usable in network callbacks that land after a detach. */
     protected Activity host() {
         Activity current = getActivity();
         return current != null ? current : attached;
@@ -37,15 +32,12 @@ public abstract class TabFragment extends Fragment {
         return root == null ? null : (T) root.findViewById(id);
     }
 
-    /** The tab became visible: the app came back to it, or the user switched to it. */
     protected void onShown() {
     }
 
-    /** The tab stopped being visible. */
     protected void onHidden() {
     }
 
-    /** Asked to reload while already visible, for example after paying for an order. */
     void refresh() {
         if (isResumed() && !isHidden()) {
             onShown();

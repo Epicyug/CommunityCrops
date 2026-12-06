@@ -44,7 +44,6 @@ public class HomeTab extends TabFragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Must be set before the map view is inflated.
         Configuration.getInstance().setUserAgentValue(MAP_USER_AGENT);
     }
 
@@ -129,8 +128,6 @@ public class HomeTab extends TabFragment {
             map.getController().setCenter(points.get(0));
         } else if (points.size() > 1) {
             BoundingBox box = BoundingBox.fromGeoPointsSafe(points);
-            // osmdroid loops forever if it zooms before the map has a size (for example when the
-            // page is rebuilt in the background after a theme change), so wait for the first layout.
             if (map.getWidth() > 0 && map.getHeight() > 0) {
                 map.zoomToBoundingBox(box, false, MAP_PADDING_PX);
             } else {
@@ -140,7 +137,6 @@ public class HomeTab extends TabFragment {
         }
     }
 
-    /** Changes whenever a setting that decides which farms are shown changes. */
     private static String limitKey() {
         return AppSettings.maxDistance() + " " + AppSettings.unit() + " " + AppSettings.useLocation();
     }

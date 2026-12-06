@@ -50,7 +50,6 @@ public class farmerFarmPage extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.farmer_farm_page);
         if (getSupportActionBar() != null) {
-            // Back arrow in the title bar, returning to the farmer's home page.
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 

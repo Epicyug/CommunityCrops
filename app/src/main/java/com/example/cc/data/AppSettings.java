@@ -13,7 +13,6 @@ import androidx.core.content.ContextCompat;
 
 import java.util.Locale;
 
-/** Preferences from the settings page, kept on this device. */
 public final class AppSettings {
 
     public enum Theme {
@@ -30,7 +29,6 @@ public final class AppSettings {
         }
     }
 
-    /** Prices are stored and charged in US dollars; other currencies are shown at a fixed approximate rate. */
     public enum Currency {
         USD("US dollar", "$", 1.0),
         CAD("Canadian dollar", "CA$", 1.38),
@@ -65,10 +63,8 @@ public final class AppSettings {
         }
     }
 
-    /** Choices for the farm distance limit, in the chosen unit; 0 means no limit. */
     public static final int[] DISTANCE_CHOICES = {5, 10, 25, 50, 100, 0};
 
-    /** Distances are measured from here when the device location is off or unknown. */
     public static final double DEFAULT_LAT = 40.4237;
     public static final double DEFAULT_LON = -86.9212;
     public static final String DEFAULT_PLACE = "Lafayette, IN";
@@ -116,7 +112,6 @@ public final class AppSettings {
         prefs.edit().putString(KEY_UNIT, unit.name()).apply();
     }
 
-    /** The farm distance limit in the chosen unit, or 0 for no limit. */
     public static int maxDistance() {
         return prefs == null ? 0 : prefs.getInt(KEY_MAX_DISTANCE, 0);
     }
@@ -157,7 +152,6 @@ public final class AppSettings {
                 == PackageManager.PERMISSION_GRANTED;
     }
 
-    /** The device's last known position, or null when location is off, not allowed or unknown. */
     @SuppressLint("MissingPermission")
     public static Location deviceLocation(Context context) {
         if (!useLocation() || !hasLocationPermission(context)) {
@@ -177,7 +171,6 @@ public final class AppSettings {
         return best;
     }
 
-    /** True when a farm at this position is inside the distance limit, measured from the reference point. */
     public static boolean withinLimit(Context context, double lat, double lon) {
         int limit = maxDistance();
         if (limit == 0) {

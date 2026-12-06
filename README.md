@@ -1,47 +1,46 @@
 # CommunityCrops
 
-An Android app that connects local farms with nearby buyers. Buyers find farms on a map, fill one cart from several farms, choose pickup or delivery for each farm, and pay. Farmers manage their farms, produce and stock, and work through incoming orders.
+Android app for CNIT 355. It connects local farms with people nearby who want to buy from them.
 
-## Features
+Buyers can see farms on a map, search for produce, put items from different farms in one cart, pick pickup or delivery for each farm, and check out. Farmers get their own screens to add farms, list produce, change stock and handle orders.
 
-- Map of nearby farms (OpenStreetMap through osmdroid; no API key needed) and a list of everything in stock
-- Search across farms and produce
-- One cart across many farms, with pickup or delivery chosen per farm
-- Only in-stock items can be bought; stock is checked again at checkout
-- Auto-buy: ask to be ordered automatically when sold-out produce is restocked
-- Fake payment step (no real card is charged)
-- Separate buyer and farmer views, chosen by the account's role
-- Farmers: add farms (address is turned into a map pin), add and edit produce, update stock, mark orders ready and picked up or delivered, or cancel their part
-- Email and password accounts with Supabase Auth; data in Supabase (Postgres with row-level security)
+## What it does
 
-## Run it
+- Map of farms using OpenStreetMap (osmdroid), so no API key is needed
+- Search by farm or by produce
+- One cart for multiple farms, pickup or delivery per farm
+- Stock is checked at checkout so you can't buy something that sold out
+- Auto-buy: if something is sold out you can ask to get it automatically when it's restocked
+- Fake payment screen (nothing is actually charged)
+- Buyer and farmer accounts see different screens
+- Farmers can add a farm by address, add/edit produce, update stock, and mark orders ready, done or cancelled
 
-1. Install Android Studio and open this folder.
-2. Use JDK 17 or newer for Gradle (Settings > Build Tools > Gradle > Gradle JDK).
-3. Run the `app` configuration on an emulator or phone (Android 6.0 or newer).
+## Backend
 
-The app talks to a shared Supabase project that is already set up, so there is no server to start. Backend details, SQL files and the API calls are in [supabase/README.md](supabase/README.md).
+We used Supabase for login and the database (Postgres). The SQL is in the `supabase` folder:
 
-## Demo accounts
+- `migrations/001_schema.sql` - tables
+- `migrations/002_functions.sql` - checkout, payment, restock and auto-buy
+- `migrations/003_rls.sql` and `004_private_helpers.sql` - row level security
+- `migrations/005_complete_orders.sql` - marks an order done when every farm finishes
+- `migrations/006_restore_stock_on_cancel.sql` - puts stock back if a farm cancels
+- `seed.sql` - test accounts, 8 farms and their produce
 
-Password for all of them: `CommunityCrops-Demo1!`
+The app already points at our Supabase project so you don't have to set anything up.
 
-| Email | Role |
-|---|---|
-| demo.buyer@communitycrops.test | Buyer |
-| james.carter@communitycrops.test | Farmer (Tippecanoe Berry Farm) |
-| maria.lopez@communitycrops.test | Farmer |
-| priya.shah@communitycrops.test | Farmer |
-| tom.becker@communitycrops.test | Farmer |
-| linda.nguyen@communitycrops.test | Farmer |
+## Running it
 
-A step-by-step walkthrough for presenting the app is in [DEMO.md](DEMO.md).
+1. Open the project in Android Studio
+2. Make sure Gradle is using JDK 17 or newer
+3. Run `app` on an emulator or a phone (Android 6.0+)
 
-## Project layout
+## Test accounts
 
-| Path | What is there |
-|---|---|
-| `app/src/main/java/com/example/cc/` | Screens (one Activity per screen) |
-| `app/src/main/java/com/example/cc/data/` | Supabase client, saved login, data models |
-| `app/src/main/res/layout/` | Screen layouts |
-| `supabase/` | Database schema, rules, functions and demo data |
+Password for all of them is `CommunityCrops-Demo1!`
+
+- demo.buyer@communitycrops.test (buyer)
+- james.carter@communitycrops.test (farmer)
+- maria.lopez@communitycrops.test (farmer)
+- priya.shah@communitycrops.test (farmer)
+- tom.becker@communitycrops.test (farmer)
+- linda.nguyen@communitycrops.test (farmer)

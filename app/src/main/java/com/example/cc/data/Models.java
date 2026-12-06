@@ -138,7 +138,6 @@ public final class Models {
         public Listing produce_listings;
     }
 
-    /** Keeps only the listings whose farm is inside the distance limit from settings. */
     public static List<Listing> nearby(android.content.Context context, List<Listing> listings) {
         List<Listing> kept = new ArrayList<>();
         for (Listing listing : listings) {

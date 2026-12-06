@@ -10,11 +10,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
-/**
- * The buyer's main screen: one bottom nav bar that stays still, with the tab pages swapped above
- * it. Moving to a tab on the right slides the pages left; moving to one on the left slides them
- * right.
- */
 public class MainPage extends AppCompatActivity {
 
     public static final int SETTINGS = 0;
@@ -32,7 +27,6 @@ public class MainPage extends AppCompatActivity {
 
     private int current = HOME;
 
-    /** Shows a tab: directly when already in MainPage, otherwise by returning to it. */
     public static void openTab(Activity from, int tab) {
         if (from instanceof MainPage) {
             ((MainPage) from).showTab(tab);
@@ -43,7 +37,6 @@ public class MainPage extends AppCompatActivity {
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         from.startActivity(intent);
         from.finish();
-        // The page on top fades away; the nav bar underneath is in the same place, so it stays still.
         from.overridePendingTransition(0, android.R.anim.fade_out);
     }
 
