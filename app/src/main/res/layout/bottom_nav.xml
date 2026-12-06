@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/bottomNavBar"
     android:layout_width="match_parent"
-    android:layout_height="72dp"
+    android:layout_height="56dp"
     android:background="@color/surface_card"
     android:elevation="12dp"
     android:gravity="center_vertical"
@@ -16,7 +16,7 @@
         android:layout_weight="1"
         android:background="@drawable/nav_icon_ripple"
         android:contentDescription="@string/nav_settings_content_description"
-        android:padding="10dp"
+        android:padding="13dp"
         app:srcCompat="@drawable/settings_icon"
         app:tint="@color/farm_green_dark" />
 
@@ -27,7 +27,7 @@
         android:layout_weight="1"
         android:background="@drawable/nav_icon_ripple"
         android:contentDescription="@string/nav_cart_content_description"
-        android:padding="10dp"
+        android:padding="13dp"
         app:srcCompat="@drawable/shopping_bag"
         app:tint="@color/farm_green_dark" />
 
@@ -38,7 +38,7 @@
         android:layout_weight="1"
         android:background="@drawable/nav_icon_ripple"
         android:contentDescription="@string/nav_home_content_description"
-        android:padding="10dp"
+        android:padding="13dp"
         app:srcCompat="@drawable/home"
         app:tint="@color/farm_green_dark" />
 
@@ -49,7 +49,7 @@
         android:layout_weight="1"
         android:background="@drawable/nav_icon_ripple"
         android:contentDescription="@string/nav_search_content_description"
-        android:padding="10dp"
+        android:padding="13dp"
         app:srcCompat="@drawable/search"
         app:tint="@color/farm_green_dark" />
 
@@ -60,7 +60,7 @@
         android:layout_weight="1"
         android:background="@drawable/nav_icon_ripple"
         android:contentDescription="@string/nav_account_content_description"
-        android:padding="10dp"
+        android:padding="13dp"
         app:srcCompat="@drawable/account"
         app:tint="@color/farm_green_dark" />
 </LinearLayout>
