@@ -14,8 +14,13 @@ public final class Models {
         public String farm_name;
     }
 
+    public static class Count {
+        public int count;
+    }
+
     public static class Farm {
         public long farm_id;
+        public List<Count> produce_listings;
         public String farm_name;
         public String description;
         public String street;
@@ -27,6 +32,10 @@ public final class Models {
 
         public String address() {
             return street + ", " + city + ", " + state + " " + zip;
+        }
+
+        public int listingCount() {
+            return produce_listings == null || produce_listings.isEmpty() ? 0 : produce_listings.get(0).count;
         }
     }
 
@@ -74,18 +83,16 @@ public final class Models {
         }
     }
 
-    public static class ProductRef {
-        public String product_name;
-    }
-
     public static class OrderItem {
         public int quantity;
         public double unit_price;
-        public ProductRef produce_listings;
+        public Listing produce_listings;
     }
 
     public static class OrderFarm {
+        public long order_id;
         public long farm_id;
+        public Order orders;
         public String fulfillment_type;
         public String fulfillment_status;
         public String scheduled_date;

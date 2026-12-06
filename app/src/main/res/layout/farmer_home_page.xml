@@ -15,6 +15,15 @@
         android:textColor="@color/text_primary"
         android:textSize="26sp" />
 
+    <Button
+        android:id="@+id/farmerOrders"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/farm_amber"
+        android:text="Incoming orders"
+        app:cornerRadius="16dp" />
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -28,7 +37,6 @@
         android:id="@+id/farmerStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
         android:text="Loading..."
         android:textColor="@color/text_secondary"
         android:textSize="16sp" />
@@ -42,11 +50,28 @@
         android:divider="@null"
         android:dividerHeight="8dp" />
 
-    <Button
-        android:id="@+id/farmerLogout"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:backgroundTint="@color/farm_green_dark"
-        android:text="Log out"
-        app:cornerRadius="16dp" />
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/farmerAddFarm"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/farm_green"
+            android:text="Add a farm"
+            app:cornerRadius="16dp" />
+
+        <Button
+            android:id="@+id/farmerLogout"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/farm_green_dark"
+            android:text="Log out"
+            app:cornerRadius="16dp" />
+    </LinearLayout>
 </LinearLayout>
