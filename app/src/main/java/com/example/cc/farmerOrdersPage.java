@@ -139,8 +139,22 @@ public class farmerOrdersPage extends AppCompatActivity {
                 : "Mark ready";
         new AlertDialog.Builder(this)
                 .setTitle("Order #" + row.order_id)
-                .setItems(new String[]{nextLabel, "Cancel this farm's part"}, (dialog, which) ->
-                        setStatus(row, which == 0 ? next : "CANCELLED"))
+                .setItems(new String[]{nextLabel, "Cancel this farm's part"}, (dialog, which) -> {
+                    if (which == 0) {
+                        setStatus(row, next);
+                    } else {
+                        confirmCancel(row);
+                    }
+                })
+                .show();
+    }
+
+    private void confirmCancel(Models.OrderFarm row) {
+        new AlertDialog.Builder(this)
+                .setTitle("Cancel your part of order #" + row.order_id + "?")
+                .setMessage("Your items go back on sale. This can't be undone.")
+                .setPositiveButton("Cancel it", (dialog, which) -> setStatus(row, "CANCELLED"))
+                .setNegativeButton("Keep it", null)
                 .show();
     }
 

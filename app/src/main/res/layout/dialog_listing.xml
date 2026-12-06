@@ -10,6 +10,12 @@
         android:paddingHorizontal="24dp"
         android:paddingTop="8dp">
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Product name" />
+
         <EditText
             android:id="@+id/listingFormName"
             android:layout_width="match_parent"
@@ -39,6 +45,12 @@
             android:layout_width="match_parent"
             android:layout_height="48dp" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Price ($)" />
+
         <EditText
             android:id="@+id/listingFormPrice"
             android:layout_width="match_parent"
@@ -46,6 +58,12 @@
             android:hint="Price ($)"
             android:inputType="numberDecimal"
             android:minHeight="48dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Quantity in stock" />
 
         <EditText
             android:id="@+id/listingFormQuantity"
