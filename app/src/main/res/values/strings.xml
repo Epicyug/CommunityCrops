@@ -6,6 +6,7 @@
     <string name="title_activity_search">Search</string>
     <string name="title_activity_login">Log In</string>
     <string name="title_activity_account">Account</string>
+    <string name="title_activity_farmer_home">My Farms</string>
 
     <string name="map_content_description">Map of nearby farms</string>
     <string name="nav_settings_content_description">Settings</string>

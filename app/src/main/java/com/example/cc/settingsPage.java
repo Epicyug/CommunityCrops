@@ -23,5 +23,7 @@ public class settingsPage extends AppCompatActivity {
                 overridePendingTransition(R.anim.right_to_left, R.anim.left_to_right);
             }
         });
+
+        findViewById(R.id.id_logout).setOnClickListener(v -> AppNavigator.logOut(this));
     }
 }

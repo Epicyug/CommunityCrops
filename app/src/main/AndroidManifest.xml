@@ -96,6 +96,17 @@
                 android:value="" />
         </activity>
 
+        <activity
+            android:name=".registerPage"
+            android:exported="false"
+            android:theme="@style/Theme.CC.NoActionBar" />
+
+        <activity
+            android:name=".farmerHomePage"
+            android:exported="false"
+            android:label="@string/title_activity_farmer_home"
+            android:theme="@style/Theme.CC" />
+
     </application>
 
 </manifest>

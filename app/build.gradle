@@ -15,6 +15,9 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "SUPABASE_URL", "\"https://jmlkwxomorkxevxtqqbf.supabase.co\""
+        buildConfigField "String", "SUPABASE_KEY", "\"sb_publishable_6PKrulhE-dJljCP7C5A-rA_HAeDyZpP\""
     }
 
     buildTypes {
@@ -29,6 +32,7 @@ android {
     }
     buildFeatures {
         viewBinding true
+        buildConfig true
     }
 }
 
@@ -49,6 +53,8 @@ dependencies {
     implementation 'androidx.navigation:navigation-ui:2.6.0'
     implementation 'com.google.android.gms:play-services-maps:18.1.0'
     implementation 'com.google.firebase:firebase-database:20.2.2'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.google.code.gson:gson:2.11.0'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 }

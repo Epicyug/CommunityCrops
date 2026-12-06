@@ -1,10 +1,12 @@
 package com.example.cc;
 
-import androidx.appcompat.app.AppCompatActivity;
-
-import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.cc.data.SupabaseClient;
 
 public class loadingScreen extends AppCompatActivity {
 
@@ -13,13 +15,26 @@ public class loadingScreen extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.loading_screen);
 
-        Handler handler = new Handler();
-        handler.postDelayed(new Runnable() {
+        new Handler(Looper.getMainLooper()).postDelayed(this::route, 1500);
+    }
+
+    private void route() {
+        SupabaseClient client = SupabaseClient.getInstance(this);
+        if (!client.getSession().isLoggedIn()) {
+            AppNavigator.goToLogin(this);
+            return;
+        }
+        client.loadProfile(new SupabaseClient.ApiCallback() {
             @Override
-            public void run() {
-                startActivity(new Intent(loadingScreen.this, MainPage.class));
-                finish();
+            public void onSuccess(String body) {
+                AppNavigator.goHome(loadingScreen.this);
             }
-        }, 4000);
+
+            @Override
+            public void onError(String message) {
+                client.getSession().clear();
+                AppNavigator.goToLogin(loadingScreen.this);
+            }
+        });
     }
 }
