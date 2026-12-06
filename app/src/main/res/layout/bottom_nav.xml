@@ -18,7 +18,7 @@
         android:contentDescription="@string/nav_settings_content_description"
         android:padding="13dp"
         app:srcCompat="@drawable/settings_icon"
-        app:tint="@color/farm_green_dark" />
+        app:tint="@color/nav_icon" />
 
     <ImageView
         android:id="@+id/id_cart"
@@ -29,7 +29,7 @@
         android:contentDescription="@string/nav_cart_content_description"
         android:padding="13dp"
         app:srcCompat="@drawable/shopping_bag"
-        app:tint="@color/farm_green_dark" />
+        app:tint="@color/nav_icon" />
 
     <ImageView
         android:id="@+id/id_home"
@@ -40,7 +40,7 @@
         android:contentDescription="@string/nav_home_content_description"
         android:padding="13dp"
         app:srcCompat="@drawable/home"
-        app:tint="@color/farm_green_dark" />
+        app:tint="@color/nav_icon" />
 
     <ImageView
         android:id="@+id/id_search"
@@ -51,7 +51,7 @@
         android:contentDescription="@string/nav_search_content_description"
         android:padding="13dp"
         app:srcCompat="@drawable/search"
-        app:tint="@color/farm_green_dark" />
+        app:tint="@color/nav_icon" />
 
     <ImageView
         android:id="@+id/id_account"
@@ -62,5 +62,5 @@
         android:contentDescription="@string/nav_account_content_description"
         android:padding="13dp"
         app:srcCompat="@drawable/account"
-        app:tint="@color/farm_green_dark" />
+        app:tint="@color/nav_icon" />
 </LinearLayout>

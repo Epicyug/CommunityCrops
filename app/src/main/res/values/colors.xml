@@ -19,4 +19,5 @@
     <color name="text_secondary">#4C5C4E</color>
     <color name="divider">#D6E5D3</color>
     <color name="surface_dark_bar">#3E7C4A</color>
+    <color name="nav_icon">#3E7C4A</color>
 </resources>
