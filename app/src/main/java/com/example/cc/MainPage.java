@@ -1,30 +1,35 @@
 package com.example.cc;
 
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.example.cc.data.Json;
 import com.example.cc.data.Models;
 import com.example.cc.data.SupabaseClient;
-import com.google.android.gms.maps.CameraUpdateFactory;
-import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.SupportMapFragment;
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.LatLngBounds;
-import com.google.android.gms.maps.model.Marker;
-import com.google.android.gms.maps.model.MarkerOptions;
 
+import org.osmdroid.config.Configuration;
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
+import org.osmdroid.util.BoundingBox;
+import org.osmdroid.util.GeoPoint;
+import org.osmdroid.views.MapView;
+import org.osmdroid.views.overlay.CopyrightOverlay;
+import org.osmdroid.views.overlay.Marker;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class MainPage extends AppCompatActivity {
 
-    private static final LatLng LAFAYETTE = new LatLng(40.4237, -86.9212);
+    private static final GeoPoint LAFAYETTE = new GeoPoint(40.4237, -86.9212);
+    private static final String MAP_USER_AGENT = "CommunityCrops-Android/" + BuildConfig.VERSION_NAME;
+    private static final double START_ZOOM = 10.0;
+    private static final int MAP_PADDING_PX = 80;
 
-    private GoogleMap map;
+    private MapView map;
     private List<Models.Farm> farms;
     private ListView listView;
     private TextView status;
@@ -32,26 +37,18 @@ public class MainPage extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Configuration.getInstance().setUserAgentValue(MAP_USER_AGENT);
         setContentView(R.layout.main_page);
         BottomNav.setup(this, R.id.id_home);
 
         listView = findViewById(R.id.id_main_list);
         status = findViewById(R.id.homeStatus);
 
-        if (!BuildConfig.HAS_MAPS_KEY) {
-            findViewById(R.id.farmMap).setVisibility(View.GONE);
-            findViewById(R.id.mapMissing).setVisibility(View.VISIBLE);
-            loadFarms();
-            return;
-        }
-        SupportMapFragment mapFragment =
-                (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.farmMap);
-        mapFragment.getMapAsync(googleMap -> {
-            map = googleMap;
-            map.moveCamera(CameraUpdateFactory.newLatLngZoom(LAFAYETTE, 10));
-            map.setOnInfoWindowClickListener(this::openFarm);
-            showFarmsOnMap();
-        });
+        map = findViewById(R.id.farmMap);
+        map.setTileSource(TileSourceFactory.MAPNIK);
+        map.setMultiTouchControls(true);
+        map.getController().setZoom(START_ZOOM);
+        map.getController().setCenter(LAFAYETTE);
 
         loadFarms();
     }
@@ -59,7 +56,14 @@ public class MainPage extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        map.onResume();
         loadListings();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        map.onPause();
     }
 
     private void loadFarms() {
@@ -78,29 +82,36 @@ public class MainPage extends AppCompatActivity {
     }
 
     private void showFarmsOnMap() {
-        if (map == null || farms == null || farms.isEmpty()) {
+        if (farms == null || farms.isEmpty()) {
             return;
         }
-        map.clear();
-        LatLngBounds.Builder bounds = new LatLngBounds.Builder();
+        map.getOverlays().clear();
+        map.getOverlays().add(new CopyrightOverlay(this));
+        List<GeoPoint> points = new ArrayList<>();
         for (Models.Farm farm : farms) {
-            LatLng position = new LatLng(farm.latitude, farm.longitude);
-            Marker marker = map.addMarker(new MarkerOptions()
-                    .position(position)
-                    .title(farm.farm_name)
-                    .snippet(farm.city + " · tap to visit"));
-            if (marker != null) {
-                marker.setTag(farm.farm_id);
-            }
-            bounds.include(position);
+            GeoPoint position = new GeoPoint(farm.latitude, farm.longitude);
+            Marker marker = new Marker(map);
+            marker.setPosition(position);
+            marker.setIcon(ContextCompat.getDrawable(this, R.drawable.map_pin));
+            marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
+            marker.setTitle(farm.farm_name);
+            marker.setSnippet(farm.city + " · tap again to visit");
+            long farmId = farm.farm_id;
+            marker.setOnMarkerClickListener((tapped, mapView) -> {
+                if (tapped.isInfoWindowShown()) {
+                    farmExample.open(this, farmId);
+                } else {
+                    tapped.showInfoWindow();
+                }
+                return true;
+            });
+            map.getOverlays().add(marker);
+            points.add(position);
         }
-        map.setOnMapLoadedCallback(() -> map.animateCamera(CameraUpdateFactory.newLatLngBounds(bounds.build(), 80)));
-    }
-
-    private void openFarm(Marker marker) {
-        Object tag = marker.getTag();
-        if (tag instanceof Long) {
-            farmExample.open(this, (Long) tag);
+        map.invalidate();
+        if (points.size() > 1) {
+            BoundingBox box = BoundingBox.fromGeoPointsSafe(points);
+            map.post(() -> map.zoomToBoundingBox(box, false, MAP_PADDING_PX));
         }
     }
 

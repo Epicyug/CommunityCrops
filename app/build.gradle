@@ -3,12 +3,6 @@ plugins {
     id 'com.google.gms.google-services'
 }
 
-def localProps = new Properties()
-def localPropsFile = rootProject.file('local.properties')
-if (localPropsFile.exists()) {
-    localPropsFile.withInputStream { localProps.load(it) }
-}
-
 android {
     namespace 'com.example.cc'
     compileSdk 35
@@ -22,8 +16,6 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
-        manifestPlaceholders = [MAPS_API_KEY: localProps.getProperty('MAPS_API_KEY', '')]
-        buildConfigField "boolean", "HAS_MAPS_KEY", localProps.getProperty('MAPS_API_KEY', '').trim().isEmpty() ? "false" : "true"
         buildConfigField "String", "SUPABASE_URL", "\"https://jmlkwxomorkxevxtqqbf.supabase.co\""
         buildConfigField "String", "SUPABASE_KEY", "\"sb_publishable_6PKrulhE-dJljCP7C5A-rA_HAeDyZpP\""
     }
@@ -59,7 +51,7 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'androidx.navigation:navigation-fragment:2.6.0'
     implementation 'androidx.navigation:navigation-ui:2.6.0'
-    implementation 'com.google.android.gms:play-services-maps:18.1.0'
+    implementation 'org.osmdroid:osmdroid-android:6.1.20'
     implementation 'com.google.firebase:firebase-database:20.2.2'
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'com.google.code.gson:gson:2.11.0'

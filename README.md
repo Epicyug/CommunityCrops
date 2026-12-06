@@ -4,7 +4,7 @@ An Android app that connects local farms with nearby buyers. Buyers find farms o
 
 ## Features
 
-- Map of nearby farms (Google Maps) and a list of everything in stock
+- Map of nearby farms (OpenStreetMap through osmdroid; no API key needed) and a list of everything in stock
 - Search across farms and produce
 - One cart across many farms, with pickup or delivery chosen per farm
 - Only in-stock items can be bought; stock is checked again at checkout
@@ -18,12 +18,7 @@ An Android app that connects local farms with nearby buyers. Buyers find farms o
 
 1. Install Android Studio and open this folder.
 2. Use JDK 17 or newer for Gradle (Settings > Build Tools > Gradle > Gradle JDK).
-3. Optional, for the map: in Google Cloud Console create an API key and turn on Maps SDK for Android, then add this line to `local.properties`:
-   ```
-   MAPS_API_KEY=your-key-here
-   ```
-   Without a key the app still works; the home screen shows a note where the map would be.
-4. Run the `app` configuration on an emulator or phone (Android 6.0 or newer).
+3. Run the `app` configuration on an emulator or phone (Android 6.0 or newer).
 
 The app talks to a shared Supabase project that is already set up, so there is no server to start. Backend details, SQL files and the API calls are in [supabase/README.md](supabase/README.md).
 
