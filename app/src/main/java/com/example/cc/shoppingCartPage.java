@@ -12,6 +12,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
+import com.example.cc.data.AppSettings;
 import com.example.cc.data.Json;
 import com.example.cc.data.Models;
 import com.example.cc.data.ShopActions;
@@ -119,7 +120,9 @@ public class shoppingCartPage extends AppCompatActivity {
 
     private View buildFulfillmentRow(long farmId, String farmName) {
         SwitchCompat toggle = new SwitchCompat(this);
-        boolean delivery = Boolean.TRUE.equals(deliveryByFarm.get(farmId));
+        Boolean chosen = deliveryByFarm.get(farmId);
+        boolean delivery = chosen != null ? chosen : AppSettings.deliverByDefault();
+        deliveryByFarm.put(farmId, delivery);
         toggle.setChecked(delivery);
         toggle.setText(farmName + ": " + (delivery ? "Delivery" : "Pickup"));
         toggle.setTextSize(16);
@@ -217,5 +220,11 @@ public class shoppingCartPage extends AppCompatActivity {
         if (!(activity instanceof accountPage)) {
             activity.finish();
         }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        BottomNav.onNewIntent(this, intent);
     }
 }

@@ -1,5 +1,6 @@
 package com.example.cc;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -7,6 +8,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.example.cc.data.AppSettings;
 import com.example.cc.data.Json;
 import com.example.cc.data.Models;
 import com.example.cc.data.SupabaseClient;
@@ -33,6 +35,7 @@ public class MainPage extends AppCompatActivity {
     private List<Models.Farm> farms;
     private ListView listView;
     private TextView status;
+    private String mapLimit = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,6 +60,9 @@ public class MainPage extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         map.onResume();
+        if (!limitKey().equals(mapLimit)) {
+            showFarmsOnMap();
+        }
         loadListings();
     }
 
@@ -82,13 +88,17 @@ public class MainPage extends AppCompatActivity {
     }
 
     private void showFarmsOnMap() {
-        if (farms == null || farms.isEmpty()) {
+        if (farms == null) {
             return;
         }
+        mapLimit = limitKey();
         map.getOverlays().clear();
         map.getOverlays().add(new CopyrightOverlay(this));
         List<GeoPoint> points = new ArrayList<>();
         for (Models.Farm farm : farms) {
+            if (!farm.withinLimit(this)) {
+                continue;
+            }
             GeoPoint position = new GeoPoint(farm.latitude, farm.longitude);
             Marker marker = new Marker(map);
             marker.setPosition(position);
@@ -109,20 +119,41 @@ public class MainPage extends AppCompatActivity {
             points.add(position);
         }
         map.invalidate();
-        if (points.size() > 1) {
+        if (points.size() == 1) {
+            map.getController().setCenter(points.get(0));
+        } else if (points.size() > 1) {
             BoundingBox box = BoundingBox.fromGeoPointsSafe(points);
-            map.post(() -> map.zoomToBoundingBox(box, false, MAP_PADDING_PX));
+            // osmdroid loops forever if it zooms before the map has a size (for example when the
+            // page is rebuilt in the background after a theme change), so wait for the first layout.
+            if (map.getWidth() > 0 && map.getHeight() > 0) {
+                map.zoomToBoundingBox(box, false, MAP_PADDING_PX);
+            } else {
+                map.addOnFirstLayoutListener((view, left, top, right, bottom) ->
+                        map.zoomToBoundingBox(box, false, MAP_PADDING_PX));
+            }
         }
     }
 
+    /** Changes whenever a setting that decides which farms are shown changes. */
+    private static String limitKey() {
+        return AppSettings.maxDistance() + " " + AppSettings.unit() + " " + AppSettings.useLocation();
+    }
+
     private void loadListings() {
-        String query = "produce_listings?select=*,farms(farm_id,farm_name)"
+        String query = "produce_listings?select=*,farms(farm_id,farm_name,latitude,longitude)"
                 + "&is_active=eq.true&quantity_available=gt.0&order=product_name";
         SupabaseClient.getInstance(this).get(query, new SupabaseClient.ApiCallback() {
             @Override
             public void onSuccess(String body) {
-                List<Models.Listing> listings = Json.list(body, Models.Listing.class);
-                status.setText(listings.isEmpty() ? "Nothing is for sale right now." : "");
+                List<Models.Listing> all = Json.list(body, Models.Listing.class);
+                List<Models.Listing> listings = Models.nearby(MainPage.this, all);
+                if (listings.isEmpty()) {
+                    status.setText(all.isEmpty() ? "Nothing is for sale right now."
+                            : "No farms within " + AppSettings.distanceLabel(AppSettings.maxDistance())
+                            + ". Raise the limit in Settings.");
+                } else {
+                    status.setText("");
+                }
                 listView.setAdapter(new ListingAdapter(MainPage.this, listings, true));
             }
 
@@ -131,5 +162,11 @@ public class MainPage extends AppCompatActivity {
                 status.setText(message);
             }
         });
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        BottomNav.onNewIntent(this, intent);
     }
 }

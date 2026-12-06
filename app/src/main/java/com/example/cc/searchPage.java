@@ -1,6 +1,7 @@
 package com.example.cc;
 
 import android.net.Uri;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -15,10 +16,12 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.cc.data.AppSettings;
 import com.example.cc.data.Json;
 import com.example.cc.data.Models;
 import com.example.cc.data.SupabaseClient;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class searchPage extends AppCompatActivity {
@@ -62,6 +65,14 @@ public class searchPage extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (latestTerm.length() >= 2) {
+            search(latestTerm);
+        }
+    }
+
     private void scheduleSearch(String term) {
         if (pendingSearch != null) {
             handler.removeCallbacks(pendingSearch);
@@ -94,7 +105,13 @@ public class searchPage extends AppCompatActivity {
                 if (!term.equals(latestTerm)) {
                     return;
                 }
-                showFarms(Json.list(body, Models.Farm.class));
+                List<Models.Farm> farms = new ArrayList<>();
+                for (Models.Farm farm : Json.list(body, Models.Farm.class)) {
+                    if (farm.withinLimit(searchPage.this)) {
+                        farms.add(farm);
+                    }
+                }
+                showFarms(farms);
             }
 
             @Override
@@ -103,14 +120,14 @@ public class searchPage extends AppCompatActivity {
             }
         });
 
-        client.get("produce_listings?select=*,farms(farm_id,farm_name)&is_active=eq.true&product_name=ilike."
+        client.get("produce_listings?select=*,farms(farm_id,farm_name,latitude,longitude)&is_active=eq.true&product_name=ilike."
                 + pattern + "&order=quantity_available.desc", new SupabaseClient.ApiCallback() {
             @Override
             public void onSuccess(String body) {
                 if (!term.equals(latestTerm)) {
                     return;
                 }
-                List<Models.Listing> listings = Json.list(body, Models.Listing.class);
+                List<Models.Listing> listings = Models.nearby(searchPage.this, Json.list(body, Models.Listing.class));
                 produceHeader.setVisibility(listings.isEmpty() ? View.GONE : View.VISIBLE);
                 results.setAdapter(new ListingAdapter(searchPage.this, listings, true));
                 updateStatus();
@@ -139,6 +156,14 @@ public class searchPage extends AppCompatActivity {
     private void updateStatus() {
         boolean none = farmsList.getChildCount() == 0
                 && (results.getAdapter() == null || results.getAdapter().getCount() == 0);
-        status.setText(none ? "No farms or produce match \"" + latestTerm + "\"." : "");
+        String where = AppSettings.maxDistance() == 0 ? ""
+                : " within " + AppSettings.distanceLabel(AppSettings.maxDistance());
+        status.setText(none ? "No farms or produce" + where + " match \"" + latestTerm + "\"." : "");
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        BottomNav.onNewIntent(this, intent);
     }
 }

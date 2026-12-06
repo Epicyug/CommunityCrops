@@ -12,6 +12,8 @@ public final class Models {
     public static class FarmRef {
         public long farm_id;
         public String farm_name;
+        public double latitude;
+        public double longitude;
     }
 
     public static class Count {
@@ -29,6 +31,10 @@ public final class Models {
         public String zip;
         public double latitude;
         public double longitude;
+
+        public boolean withinLimit(android.content.Context context) {
+            return AppSettings.withinLimit(context, latitude, longitude);
+        }
 
         public String address() {
             return street + ", " + city + ", " + state + " " + zip;
@@ -56,6 +62,10 @@ public final class Models {
 
         public String farmName() {
             return farms == null ? "" : farms.farm_name;
+        }
+
+        public boolean withinLimit(android.content.Context context) {
+            return farms == null || AppSettings.withinLimit(context, farms.latitude, farms.longitude);
         }
 
         public boolean soldOut() {
@@ -128,7 +138,18 @@ public final class Models {
         public Listing produce_listings;
     }
 
+    /** Keeps only the listings whose farm is inside the distance limit from settings. */
+    public static List<Listing> nearby(android.content.Context context, List<Listing> listings) {
+        List<Listing> kept = new ArrayList<>();
+        for (Listing listing : listings) {
+            if (listing.withinLimit(context)) {
+                kept.add(listing);
+            }
+        }
+        return kept;
+    }
+
     public static String money(double amount) {
-        return String.format(Locale.US, "$%.2f", amount);
+        return AppSettings.money(amount);
     }
 }
