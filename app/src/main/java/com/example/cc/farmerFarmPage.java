@@ -49,6 +49,10 @@ public class farmerFarmPage extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.farmer_farm_page);
+        if (getSupportActionBar() != null) {
+            // Back arrow in the title bar, returning to the farmer's home page.
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         farmId = getIntent().getLongExtra(EXTRA_FARM_ID, -1);
         String farmName = getIntent().getStringExtra(EXTRA_FARM_NAME);
@@ -191,5 +195,11 @@ public class farmerFarmPage extends AppCompatActivity {
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, labels);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         return adapter;
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 }

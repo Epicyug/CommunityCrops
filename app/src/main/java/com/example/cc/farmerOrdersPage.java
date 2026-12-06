@@ -27,6 +27,10 @@ public class farmerOrdersPage extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.farmer_orders_page);
+        if (getSupportActionBar() != null) {
+            // Back arrow in the title bar, returning to the farmer's home page.
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
         setTitle("Incoming orders");
 
         status = findViewById(R.id.ordersStatus);
@@ -173,5 +177,11 @@ public class farmerOrdersPage extends AppCompatActivity {
                         ShopActions.toast(farmerOrdersPage.this, message);
                     }
                 });
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 }
