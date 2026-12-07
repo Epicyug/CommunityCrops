@@ -24,6 +24,9 @@ import com.example.cc.data.SupabaseClient;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Search tab. Searches farms and produce by name and opens the farm page.
+ */
 public class SearchTab extends TabFragment {
 
     private final Handler handler = new Handler(Looper.getMainLooper());

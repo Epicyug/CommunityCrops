@@ -13,6 +13,11 @@ import androidx.core.content.ContextCompat;
 
 import java.util.Locale;
 
+/**
+ * Settings saved on the phone with SharedPreferences: theme, currency, default delivery,
+ * distance limit, distance unit and whether to use the phone's location.
+ * Distance to a farm is worked out with Android's Location.distanceBetween().
+ */
 public final class AppSettings {
 
     public enum Theme {

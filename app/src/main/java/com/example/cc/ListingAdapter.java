@@ -16,6 +16,10 @@ import com.example.cc.data.ShopActions;
 
 import java.util.List;
 
+/**
+ * ListView adapter for produce rows with add to cart and auto-buy buttons. Reuses convertView so scrolling stays smooth
+ * (ViewHolder pattern from the Android docs).
+ */
 public class ListingAdapter extends ArrayAdapter<Models.Listing> {
 
     private final Activity activity;

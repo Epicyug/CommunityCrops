@@ -5,6 +5,10 @@ import com.google.gson.reflect.TypeToken;
 
 import java.util.List;
 
+/**
+ * Small helpers for reading values out of Gson JsonObjects without null checks everywhere.
+ * Uses Gson by Google (https://github.com/google/gson).
+ */
 public final class Json {
 
     private static final Gson GSON = new Gson();

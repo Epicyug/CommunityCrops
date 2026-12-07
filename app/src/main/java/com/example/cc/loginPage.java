@@ -11,6 +11,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.cc.data.SupabaseClient;
 
+/**
+ * Login screen. Signs in with email and password through Supabase Auth.
+ */
 public class loginPage extends AppCompatActivity {
 
     private EditText email;

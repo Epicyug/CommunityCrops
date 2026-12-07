@@ -17,6 +17,10 @@ import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Farmer screen for incoming orders. The farmer can mark their part of an order
+ * ready, picked up / delivered, or cancel it.
+ */
 public class farmerOrdersPage extends AppCompatActivity {
 
     private TextView status;

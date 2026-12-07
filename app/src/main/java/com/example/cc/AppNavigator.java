@@ -5,6 +5,10 @@ import android.content.Intent;
 
 import com.example.cc.data.SupabaseClient;
 
+/**
+ * Decides where to send the user after login based on their role
+ * (buyer goes to MainPage, farmer goes to farmerHomePage).
+ */
 public final class AppNavigator {
 
     private AppNavigator() {

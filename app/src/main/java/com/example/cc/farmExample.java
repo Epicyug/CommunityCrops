@@ -14,6 +14,9 @@ import com.example.cc.data.SupabaseClient;
 
 import java.util.List;
 
+/**
+ * Farm page for buyers. Shows a farm's info and the produce it sells.
+ */
 public class farmExample extends AppCompatActivity {
 
     private static final String EXTRA_FARM_ID = "farm_id";

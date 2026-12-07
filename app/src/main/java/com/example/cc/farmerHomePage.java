@@ -26,6 +26,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Farmer home screen. Lists the farmer's farms and lets them add a new one.
+ * The address is turned into map coordinates with Android's Geocoder.
+ */
 public class farmerHomePage extends AppCompatActivity {
 
     private TextView status;

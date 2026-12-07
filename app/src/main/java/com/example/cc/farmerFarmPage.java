@@ -26,6 +26,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Farmer screen for one farm. Lists its produce and lets the farmer
+ * add or edit produce and change prices and stock.
+ */
 public class farmerFarmPage extends AppCompatActivity {
 
     private static final String EXTRA_FARM_ID = "farm_id";

@@ -5,6 +5,10 @@ import android.widget.ImageView;
 
 import androidx.core.content.ContextCompat;
 
+/**
+ * Bottom nav bar for the buyer screens: settings, cart, home, search, account.
+ * Also colors the icon of the tab that is selected.
+ */
 public final class BottomNav {
 
     public interface Listener {

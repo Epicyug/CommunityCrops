@@ -20,6 +20,10 @@ import com.google.gson.JsonParser;
 
 import java.util.List;
 
+/**
+ * Account tab for buyers. Shows the user's name and email, past orders,
+ * waiting auto-buy requests, and the log out button.
+ */
 public class AccountTab extends TabFragment {
 
     private TextView status;

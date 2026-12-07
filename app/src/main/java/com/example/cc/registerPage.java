@@ -11,6 +11,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.cc.data.SupabaseClient;
 
+/**
+ * Sign up screen. Creates a Supabase account as a buyer or a farmer.
+ */
 public class registerPage extends AppCompatActivity {
 
     private EditText name;

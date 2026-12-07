@@ -8,6 +8,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.cc.data.SupabaseClient;
 
+/**
+ * Splash screen. Sends the user to login, or straight to their home screen
+ * if they are already logged in.
+ */
 public class loadingScreen extends AppCompatActivity {
 
     @Override

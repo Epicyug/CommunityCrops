@@ -23,6 +23,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Cart tab. Lists items grouped by farm, lets the buyer pick pickup or delivery
+ * for each farm, then runs checkout and the simulated payment.
+ */
 public class CartTab extends TabFragment {
 
     private final Map<Long, Boolean> deliveryByFarm = new LinkedHashMap<>();

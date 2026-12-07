@@ -17,6 +17,10 @@ import androidx.appcompat.widget.SwitchCompat;
 import com.example.cc.data.AppSettings;
 import com.example.cc.data.SupabaseClient;
 
+/**
+ * Settings tab. Lets the buyer change theme, currency, default delivery,
+ * distance limit, distance unit and location use.
+ */
 public class SettingsTab extends TabFragment {
 
     private LinearLayout sections;

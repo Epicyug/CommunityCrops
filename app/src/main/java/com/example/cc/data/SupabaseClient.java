@@ -19,6 +19,12 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 
+/**
+ * All network calls to Supabase (auth, REST tables and SQL functions).
+ * Uses OkHttp (https://square.github.io/okhttp/).
+ * Request format follows the Supabase docs:
+ * https://supabase.com/docs/guides/api and https://supabase.com/docs/reference/self-hosting-auth
+ */
 public class SupabaseClient {
 
     public interface ApiCallback {

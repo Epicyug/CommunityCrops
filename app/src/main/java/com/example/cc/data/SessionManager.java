@@ -3,6 +3,10 @@ package com.example.cc.data;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+/**
+ * Saves the logged in user's token, id and role in SharedPreferences
+ * so they stay logged in after closing the app.
+ */
 public class SessionManager {
 
     private static final String PREFS = "community_crops_session";

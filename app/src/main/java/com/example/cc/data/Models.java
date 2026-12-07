@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Plain data classes for farms, listings, cart items and orders,
+ * built from the JSON that Supabase sends back.
+ */
 public final class Models {
 
     private Models() {

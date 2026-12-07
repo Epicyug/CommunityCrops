@@ -7,6 +7,10 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
+/**
+ * Base class for the buyer tabs. Tabs stay alive and are only hidden,
+ * so onShown and onHidden are used instead of onResume and onPause.
+ */
 public abstract class TabFragment extends Fragment {
 
     private Activity attached;

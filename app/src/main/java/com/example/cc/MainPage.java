@@ -10,6 +10,10 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
+/**
+ * Main buyer screen. Holds the bottom nav bar and swaps the tab fragments above it,
+ * sliding left or right depending on which way the user moves.
+ */
 public class MainPage extends AppCompatActivity {
 
     public static final int SETTINGS = 0;

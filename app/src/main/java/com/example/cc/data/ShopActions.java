@@ -11,6 +11,9 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
+/**
+ * Buyer actions shared by several screens: add to cart and request auto-buy.
+ */
 public final class ShopActions {
 
     private ShopActions() {

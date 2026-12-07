@@ -24,6 +24,11 @@ import org.osmdroid.views.overlay.Marker;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Home tab for buyers. Shows the farm map and the list of everything in stock.
+ * Map uses osmdroid (https://github.com/osmdroid/osmdroid) with OpenStreetMap tiles
+ * (https://www.openstreetmap.org/copyright).
+ */
 public class HomeTab extends TabFragment {
 
     private static final GeoPoint LAFAYETTE = new GeoPoint(40.4237, -86.9212);
